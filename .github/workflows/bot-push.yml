@@ -1,0 +1,20 @@
+name: bot-push
+on:
+  push:
+    branches: [h12-bot5]
+permissions:
+  contents: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: h12-x1
+      - run: |
+          git config user.name antonadetest
+          git config user.email 206317552+antonadetest@users.noreply.github.com
+          echo "written after the second removal x1_after-b3ce1048e8141298" > x1-after-removal.txt
+          git add x1-after-removal.txt
+          git commit -m "Create x1-after-removal.txt"
+          git push origin HEAD:h12-x1
