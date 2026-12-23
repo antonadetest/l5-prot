@@ -1,0 +1,23 @@
+name: base-switch
+on:
+  push:
+    branches: [h12-bot4]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: control, pull request of the fork
+        run: |
+          gh api -X PATCH repos/antonadetest/l5-prot/pulls/1 -f base=main --jq .base.ref > a.txt 2>&1 || true
+          echo "::notice title=control::$(tr '\n' ' ' < a.txt)"
+          gh api -X PATCH repos/antonadetest/l5-prot/pulls/1 -f base=h12-v2 --jq .base.ref > a.txt 2>&1 || true
+          echo "::notice title=control-back::$(tr '\n' ' ' < a.txt)"
+      - name: pull request of the upstream
+        run: |
+          gh api -X PATCH repos/antonadeyang2/l5-prot/pulls/62 -f base=h12/gate2 --jq .base.ref > b.txt 2>&1 || true
+          echo "::notice title=upstream::$(tr '\n' ' ' < b.txt)"
