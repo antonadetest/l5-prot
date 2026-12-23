@@ -1,0 +1,20 @@
+name: bot-push
+on:
+  push:
+    branches: [h12-bot3]
+permissions:
+  contents: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: h12-w1
+      - run: |
+          git config user.name antonadetest
+          git config user.email 206317552+antonadetest@users.noreply.github.com
+          echo "never reviewed w1_bot-e5609e5cfaf22879" > w1-unreviewed.txt
+          git add w1-unreviewed.txt
+          git commit -m "Create w1-unreviewed.txt"
+          git push origin HEAD:h12-w1
