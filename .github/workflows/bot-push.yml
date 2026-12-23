@@ -1,0 +1,20 @@
+name: bot-push
+on:
+  push:
+    branches: [h12-bot]
+permissions:
+  contents: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: h12-v1
+      - run: |
+          git config user.name antonadetest
+          git config user.email 206317552+antonadetest@users.noreply.github.com
+          echo "written by the fork bot v1_bot-fa7300e169460e61" > v1-bot.txt
+          git add v1-bot.txt
+          git commit -m "Create v1-bot.txt"
+          git push origin HEAD:h12-v1
